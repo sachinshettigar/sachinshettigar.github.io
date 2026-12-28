@@ -1,27 +1,221 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Sachin Shettigar</title>
-  <script async src="script.js"></script>
-  <link href="style.css" rel="stylesheet">
-</head>  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sachin Shettigar</title>
+<meta name="description" content="Sachin Shettigar builds for web, mobile and watches. Pull the lamp cord, swap the watch, solve the puzzle.">
+<link rel="icon" href="img/faces/layers.webp">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#bf3222;--wall2:#a3261b;--desk:#7a1f22;--desk2:#4b1118;--glow:1;--cream:#fff1dc;--night:#0c3540;--lamp:#ffd79a;--cyan:#8be9e2}
+body.off{--wall:#3a0f14;--wall2:#2c0a10;--desk:#36101a;--desk2:#22080f;--glow:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk2);color:var(--cream);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Jost,Futura,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:14px 0 0;max-width:58ch}
+a{color:inherit;text-underline-offset:4px}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--cream);color:#4b1118;font-weight:600;text-decoration:none;margin-top:24px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-  <body>
-  <div>
+<style>
+.hero{background:var(--wall);transition:background .5s}
+.top{padding:22px max(5vw,18px) 0}
+nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin-bottom:clamp(20px,3.5vw,40px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.top p{max-width:none;text-wrap:balance;font-size:clamp(18px,2vw,21px);margin-top:12px}
+#desk{display:block;width:100%;height:auto;margin:-8px 0 -1px}
+#desk [role=button]{cursor:pointer}
+#desk [role=button]:focus{outline:none}
+#desk [role=button]:focus-visible .hit{stroke:var(--cyan);stroke-width:4}
+#desk .wall2{fill:var(--wall2)}#desk .t{fill:var(--desk)}#desk .f{fill:var(--desk2)}
+#desk path,#desk rect{transition:fill .5s}
+.beam,.pool{opacity:var(--glow);transition:opacity .4s}
+#desk text{font:600 17px Figtree,sans-serif;fill:var(--cream);text-anchor:middle}
+#cord{transition:transform .18s}#cord.pull{transform:translateY(14px)}
+.ph rect.s{fill:#0b2027;transition:fill .5s}.ph.on rect.s{fill:var(--c)!important}
+.ph .m{opacity:0;transition:opacity .4s .3s}.ph.on .m{opacity:1}
+</style>
+<header class="hero">
+  <div class="top"><div class="in">
+    <nav aria-label="Sections"><a href="#watches">Watch faces</a><a href="#emulators">Emulator Studio</a><a href="#puzzle">Puzzle</a><a href="#years">A hundred years</a><a href="https://github.com/sachinshettigar">GitHub</a></nav>
     <h1>Sachin Shettigar</h1>
-    <div>
-      <ul>
-        <li> About Me</li>
-        <li> Blog </li>
-        <li> Tools </li>
-        <li> Contact </li>
-      </ul>
+    <p>I build for the web, for phones, and lately for wrists. This is my desk. Touch things.</p>
+  </div></div>
+  <svg id="desk" viewBox="0 0 1200 520" aria-label="An illustrated desk with a lamp, a watch, a monitor and a puzzle">
+    <defs>
+      <linearGradient id="nite" x2="0" y2="1"><stop stop-color="#082630"/><stop offset="1" stop-color="#1c6570"/></linearGradient>
+      <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffd79a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd79a" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="steel" x2="1"><stop stop-color="#8f9a9c"/><stop offset=".4" stop-color="#f4f3ee"/><stop offset="1" stop-color="#7b8587"/></linearGradient>
+      <clipPath id="dial"><circle cx="640" cy="238" r="104"/></clipPath>
+      <clipPath id="pane"><rect x="92" y="26" width="276" height="216"/></clipPath>
+    </defs>
+    <path class="wall2" d="M0 330h1200v80H0z"/>
+    <!-- window -->
+    <rect x="78" y="12" width="304" height="244" rx="4" fill="#fff1dc"/><rect x="92" y="26" width="276" height="216" fill="url(#nite)"/>
+    <g clip-path="url(#pane)"><g id="mini"></g><path d="M92 206q50-34 96-14t88-10 92 18v50H92z" fill="#0b3039"/><path d="M92 226q70-20 140-4t136-6v30H92z" fill="#061d24"/></g>
+    <path d="M226 26h8v216h-8zM92 126h276v7H92z" fill="#fff1dc"/><path d="M64 254h332v14H64z" fill="#e9cda6"/>
+    <!-- desk -->
+    <path class="t" d="M0 402h1200v52H0z"/><path class="f" d="M0 454h1200v66H0z"/>
+    <ellipse class="pool" cx="600" cy="426" rx="290" ry="20" fill="#ffd79a" opacity=".4"/>
+    <!-- puzzle frame -->
+    <a href="#puzzle" aria-label="Go to the puzzle"><path d="M126 414h166l22 8H140z" fill="#000" opacity=".25"/><g transform="rotate(-3 206 350)"><rect x="132" y="278" width="138" height="138" rx="4" fill="#e9a45f"/><rect x="140" y="286" width="122" height="122" fill="#5d1b24"/><svg x="140" y="286" width="122" height="122" viewBox="0 0 360 360"><image href="img/taj.svg" width="360" height="360"/><path d="M240 240h120v120H240z" fill="#5d1b24"/><path d="M120 0v360M240 0v360M0 120h360M0 240h360" stroke="#5d1b24" stroke-width="6"/></svg></g><g transform="rotate(14 330 410)"><svg x="304" y="388" width="42" height="42" viewBox="240 240 120 120"><image href="img/taj.svg" width="360" height="360"/></svg></g></a>
+    <!-- lamp -->
+    <path class="beam" d="M470 128L360 430h440L574 100z" fill="url(#beam)"/>
+    <ellipse cx="436" cy="420" rx="58" ry="10" fill="#000" opacity=".28"/><path d="M386 414q4-20 46-20t46 20z" fill="#0c3540"/><path d="M430 396L404 232 500 92" fill="none" stroke="#0c3540" stroke-width="9" stroke-linejoin="round"/><circle cx="404" cy="232" r="10" fill="#8be9e2"/>
+    <g id="lamp" role="button" tabindex="0" aria-label="Lamp: turn the light on or off"><path class="hit" d="M488 60q34-22 58 10l34 32-112 34 2-46q2-18 18-30z" fill="#14606b"/><path d="M546 70l34 32-40 12q14-20 6-44z" fill="#0c3540"/><path class="beam" d="M474 134l100-31q-6 24-44 36t-56-5z" fill="#fff3cf"/><g id="cord"><path d="M500 132v62" stroke="#fff1dc" stroke-width="2.5"/><circle cx="500" cy="202" r="9" fill="#fff1dc"/><rect x="478" y="130" width="44" height="92" fill="#fff" opacity="0"/></g></g>
+    <!-- watch -->
+    <g id="watch" role="button" tabindex="0" aria-label="Watch: show the next face"><ellipse cx="640" cy="424" rx="92" ry="11" fill="#000" opacity=".3"/><path d="M586 420l14-96h80l14 96z" fill="#0c3540"/><path d="M640 324h40l14 96h-54z" fill="#082630"/><path d="M590 146l10-104q2-14 14-14h52q12 0 14 14l10 104zM590 330l8 66q2 10 12 10h60q10 0 12-10l8-66z" fill="#54171e"/><path d="M604 60h72M602 84h76M600 108h80M602 372h76" stroke="#c98a6a" stroke-width="3" stroke-dasharray="7 5"/><rect x="752" y="222" width="18" height="32" rx="5" fill="#c9cfcd"/><circle class="hit" cx="640" cy="238" r="118" fill="url(#steel)"/><circle cx="640" cy="238" r="108" fill="#15181a"/><image id="face" href="img/faces/layers.webp" x="536" y="134" width="208" height="208" clip-path="url(#dial)"/><path d="M562 176q30-42 84-42-60 14-84 42z" fill="#fff" opacity=".35"/></g>
+    <text id="fname" x="640" y="492">Paper Layers</text>
+    <!-- monitor -->
+    <g id="mon" role="button" tabindex="0" aria-label="Monitor: boot the emulators"><ellipse cx="960" cy="424" rx="110" ry="10" fill="#000" opacity=".28"/><path d="M930 340h60l10 72h-80z" fill="#c9cfcd"/><path d="M892 410h136q8 0 8 10H884q0-10 8-10z" fill="#eef0ea"/><rect class="hit" x="800" y="122" width="320" height="226" rx="12" fill="#eef0ea"/><rect x="812" y="134" width="296" height="188" rx="4" fill="#14606b"/><path d="M812 134h296v22H812z" fill="#0c3540"/><circle cx="826" cy="145" r="4" fill="#ff8a6b"/><circle cx="840" cy="145" r="4" fill="#ffd79a"/><circle cx="854" cy="145" r="4" fill="#8be9e2"/><g id="phones"></g></g>
+    <text x="960" y="492" id="mlabel">Tap to boot</text>
+    <!-- mug -->
+    <ellipse cx="1156" cy="426" rx="34" ry="6" fill="#000" opacity=".28"/><path d="M1128 366h52v46q0 12-12 12h-28q-12 0-12-12z" fill="#ffd79a"/><path d="M1164 366h16v46q0 12-12 12h-10q6-20 6-58z" fill="#e9a45f"/><path d="M1128 376q-20 0-18 18t20 16" fill="none" stroke="#ffd79a" stroke-width="7"/>
+  </svg>
+</header>
 
-      <h2> Time left </h2>
-      <ul id="timeLeft">
-        
-      </ul>
-    </div>
+<style>
+.drawer{background:var(--desk2);transition:background .5s}
+.show{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.pick{position:sticky;top:24px;text-align:center}
+.pick img{height:auto;width:min(100%,256px);border-radius:50%;box-shadow:0 0 0 9px #d9dcd6,0 0 0 12px #7b8587,0 22px 30px #0008;margin:12px auto 26px;display:block}
+.pick b{font:600 27px/1.1 Jost,Futura,sans-serif;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#74232b}
+.chips [aria-pressed=true]{background:var(--lamp);color:#4b1118}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px;padding:16px;border-radius:14px;background:#2d080e;box-shadow:inset 0 6px 14px #0009}
+.tray button{padding:5px;border:0;border-radius:50%;background:#170307;aspect-ratio:1;box-shadow:inset 0 3px 6px #000}
+.tray img{width:100%;height:auto;display:block;border-radius:50%;transition:transform .2s}
+.tray button:hover img{transform:translateY(-4px) scale(1.04)}
+.tray [aria-pressed=true]{background:var(--cyan)}
+@media(max-width:800px){.show{grid-template-columns:minmax(0,1fr)}.pick{position:static}.pick img{width:190px}.tray{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px;padding:12px}}
+</style>
+<section class="band drawer" id="watches"><div class="in">
+  <h2>The drawer holds 42 watches</h2>
+  <p>Original faces for Wear OS 6, made for my Face Store app. Pick one and it goes on the desk upstairs too.</p>
+  <div class="show">
+    <div class="pick" aria-live="polite"><img id="big" src="img/faces/layers.webp" width="256" height="256" alt=""><b id="bname">Paper Layers</b><span id="bcat">3D Depth</span><br><a class="cta" href="https://github.com/sachinshettigar/watch-faces">See the repo</a></div>
+    <div><div class="chips" id="chips"></div><div class="tray" id="tray"></div></div>
   </div>
-    <script src="script.js"></script>
-    </body>
+</div></section>
+
+<style>
+.emu{background:#0f4d57}
+.emu img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 26px 44px #0006}
+.emu dl{margin:24px 0 0;display:grid;gap:14px}.emu dt{font-weight:600;color:var(--lamp)}.emu dd{margin:0}
+</style>
+<section class="band emu" id="emulators"><div class="in two">
+  <div><h2>Emulator Studio</h2>
+    <p>Android emulators from one small desktop app, with no Android Studio. Runs on macOS, Windows and Linux.</p>
+    <dl><div><dt>Starts from zero</dt><dd>Downloads only the SDK pieces it needs, into its own folder.</dd></div><div><dt>Keeps watch</dt><dd>Live state for every emulator, plus a filterable logcat.</dd></div><div><dt>Shares a setup</dt><dd>Export a recipe file and a teammate rebuilds the same emulator.</dd></div></dl>
+    <p>Built with Tauri 2, Rust and React. MIT licensed.</p>
+    <a class="cta" href="https://github.com/sachinshettigar/emumanager">See the repo</a></div>
+  <img src="img/emulator-studio.webp" width="1332" height="686" loading="lazy" alt="Emulator Studio dashboard beside a running Pixel 7 Pro emulator">
+</div></section>
+
+<style>
+.puz{background:#ffdfb0;color:#4b1118}
+.puz .cta{background:#bf3222;color:#fff;border:0}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(100%,460px);margin:auto;padding:14px;background:#7a1f22;border-radius:10px;box-shadow:0 20px 34px #7a1f2255}
+#board button{border:0;padding:0;aspect-ratio:1;background:url(img/taj.svg) 0 0/300% 300%;touch-action:manipulation}
+#board .sel{outline:5px solid #14606b;outline-offset:-5px}
+#board.won{gap:0;transition:gap .4s}
+#say{font-weight:600;min-height:1.6em}
+</style>
+<section class="band puz" id="puzzle"><div class="in two">
+  <div><h2>One from 2017, still playable</h2>
+    <p>One of my early projects was an Angular picture puzzle with drag and drop. This is a fresh take on it. Drag a tile onto another, or tap two tiles to swap them.</p>
+    <p id="say" aria-live="polite"></p>
+    <button class="cta" id="mix">Shuffle</button>
+    <p><a href="https://github.com/sachinshettigar/Angular2-ImagePuzzle">The original on GitHub</a></p></div>
+  <div id="board"></div>
+</div></section>
+
+<style>
+.sky{background:linear-gradient(#082630,#14606b);padding-inline:0;padding-bottom:0}.sky .in{width:min(1180px,100% - 2*max(5vw,18px))}
+#stars{display:block;width:100%;height:auto;margin:20px 0 -1px}
+#stars .now{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.45}}
+footer{background:#061d24;padding:36px max(5vw,18px) 48px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between}
+footer p{margin:0}footer .cta{margin:0}
+</style>
+<section class="band sky" id="years"><div class="in">
+  <h2>A hundred years, one star each</h2>
+  <p>The first version of this site was a plain list of the years in a life. I kept the idea and gave it a sky. <span id="count"></span></p>
+</div><svg id="stars" role="img" aria-label="A sky of one hundred stars; the years already lived are lit"></svg></section>
+<footer><div class="in"><p>Web and mobile, mostly React and React Native.</p><a class="cta" href="https://github.com/sachinshettigar">Find me on GitHub</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=[["crater","Crater","3D Depth"],["dome","Dome","3D Depth"],["pagoda","Endless Pagoda","3D Depth"],["infinite","Infinite Tunnel","3D Depth"],["fortress","Infinity Fortress","3D Depth"],["rings","Light Rings","3D Depth"],["synth","Neon Horizon","3D Depth"],["orbit","Orbit","3D Depth"],["layers","Paper Layers","3D Depth"],["pit","Pit Steps","3D Depth"],["cubes","Tumbling Cubes","3D Depth"],["warp","Warp Space","3D Depth"],["ziggurat","Ziggurat","3D Depth"],["calchamp","Calendar Champagne","Calendar"],["calemer","Calendar Emerald","Calendar"],["calmid","Calendar Midnight","Calendar"],["champagne","Champagne","Classic"],["emerald","Emerald","Classic"],["midnight","Midnight Blue","Classic"],["onyx","Onyx","Classic"],["silver","Silver","Classic"],["slate","Slate Grey","Classic"],["bauhaus","Bauhaus","Dress"],["dress","Dress Ivory","Dress"],["executive","Executive","Dress"],["roman","Roman","Dress"],["skeleton","Skeleton","Dress"],["mountain","Dawn Ridge","Nature"],["ocean","Deep Ocean","Nature"],["dunes","Desert Dunes","Nature"],["forest","Misty Forest","Nature"],["nightlume","Night Lume","Night"],["nightred","Night Red","Night"],["connect","Connector","Smart"],["fighter","Fighter","Sport"],["lifter","Lifter","Sport"],["runner","Runner","Sport"],["traveler","24H Traveler","Tool Watches"],["diver","Diver","Tool Watches"],["field","Field","Tool Watches"],["pilot","Pilot","Tool Watches"],["racing","Racing Chrono","Tool Watches"]];
+const act=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
+
+// watches
+let cur=8,cat='All';
+const src=i=>`img/faces/${F[i][0]}.webp`;
+const wear=i=>{cur=i;$('face').setAttribute('href',src(i));$('big').src=src(i);$('fname').textContent=$('bname').textContent=F[i][1];$('bcat').textContent=F[i][2];
+  document.querySelectorAll('#tray button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};
+const tray=()=>{$('tray').innerHTML=F.map((f,i)=>cat==='All'||f[2]===cat?`<button data-i="${i}" aria-label="${f[1]}" title="${f[1]}" aria-pressed="${i===cur}"><img src="${src(i)}" width="256" height="256" loading="lazy" alt=""></button>`:'').join('')};
+$('chips').innerHTML=['All',...new Set(F.map(f=>f[2]))].map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);tray()});
+$('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(b)wear(+b.dataset.i)});
+tray();act($('watch'),()=>wear((cur+1)%F.length));
+
+// lamp
+act($('lamp'),()=>{document.body.classList.toggle('off');$('cord').classList.add('pull');setTimeout(()=>$('cord').classList.remove('pull'),200)});
+
+// monitor
+const C=['#ff8a6b','#ffd79a','#8be9e2'];
+$('phones').innerHTML=C.map((c,i)=>{const x=838+i*88;return `<g class="ph" style="--c:${c}"><rect x="${x}" y="172" width="66" height="130" rx="10" fill="#061d24"/><rect class="s" x="${x+5}" y="178" width="56" height="118" rx="6"/><g class="m" fill="#061d24"><circle cx="${x+33}" cy="216" r="13"/><rect x="${x+13}" y="244" width="40" height="7" rx="3"/><rect x="${x+13}" y="258" width="26" height="7" rx="3"/></g></g>`}).join('');
+const ph=[...document.querySelectorAll('.ph')];ph[0].classList.add('on');
+let tm=[];
+act($('mon'),()=>{tm.forEach(clearTimeout);const all=ph.every(p=>p.classList.contains('on'));
+  if(all){ph.forEach(p=>p.classList.remove('on'));$('mlabel').textContent='Tap to boot';return}
+  $('mlabel').textContent='Booting…';tm=ph.map((p,i)=>setTimeout(()=>{p.classList.add('on');if(i===2)$('mlabel').textContent='3 running'},350*(i+1)))});
+
+// narrow screens look closer at the desk
+const mq=matchMedia('(max-width:640px)'),fit=()=>$('desk').setAttribute('viewBox',mq.matches?'386 0 440 520':'0 0 1200 520');
+mq.addEventListener('change',fit);fit();
+
+// puzzle
+let T=[0,1,2,3,4,5,6,7,8],sel=-1,moves=0,done=false;
+const names=['top left','top middle','top right','middle left','centre','middle right','bottom left','bottom middle','bottom right'];
+const draw=()=>{$('board').innerHTML=T.map((t,i)=>`<button draggable="${!done}" data-i="${i}" class="${i===sel?'sel':''}" aria-label="Piece from ${names[t]}, now ${names[i]}" style="background-position:${t%3*50}% ${(t/3|0)*50}%"></button>`).join('');$('board').classList.toggle('won',done)};
+const swap=(a,b)=>{sel=-1;if(a!==b){[T[a],T[b]]=[T[b],T[a]];moves++;done=T.every((t,i)=>t===i);$('say').textContent=done?`Solved in ${moves} swaps.`:`${moves} ${moves===1?'swap':'swaps'} so far`}draw()};
+const mix=()=>{do{T.sort(()=>Math.random()-.5)}while(T.filter((t,i)=>t!==i).length<7);sel=-1;moves=0;done=false;$('say').textContent='Every picture can be solved in eight swaps or fewer.';draw()};
+let from=-1;const at=e=>{const b=e.target.closest('button');return b?+b.dataset.i:-1};
+$('board').addEventListener('click',e=>{const i=at(e);if(i<0||done)return;if(sel<0){sel=i;draw()}else swap(sel,i);$('board').children[i].focus({preventScroll:true})});
+$('board').addEventListener('dragstart',e=>{from=at(e);e.dataTransfer.setData('text/plain','')});
+$('board').addEventListener('dragover',e=>e.preventDefault());
+$('board').addEventListener('drop',e=>{e.preventDefault();const i=at(e);if(i>=0&&from>=0&&!done)swap(from,i);from=-1});
+$('mix').addEventListener('click',mix);mix();
+
+// a hundred years
+const n=Math.max(0,Math.min(99,new Date().getFullYear()-1992)),r=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+$('count').textContent=`${n} are lit, one is glowing, ${99-n} are waiting.`;
+const sky=()=>{const w=mq.matches?10:20,h=100/w,W=w*60,H=h*(mq.matches?52:62)+150,P=[];
+  for(let i=0;i<100;i++)P.push([(i%w+.5)*60+(r(i,1)-.5)*34,30+(i/w|0)*(mq.matches?52:62)+(r(i,2)-.5)*34]);
+  $('stars').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const star=(x,y,s)=>`M${x} ${y-s}q${s*.16} ${s*.84} ${s} ${s}q${-s*.84} ${s*.16} ${-s} ${s}q${-s*.16} ${-s*.84} ${-s} ${-s}q${s*.84} ${-s*.16} ${s} ${-s}z`;
+  $('stars').innerHTML=P.map(([x,y],i)=>i<n?`<path d="${star(x,y,7+r(i,3)*7)}" fill="#ffe9c4"><title>${1992+i}</title></path>`:i===n?`<circle cx="${x}" cy="${y}" r="24" fill="#ff8a6b" opacity=".35"/><path class="now" d="${star(x,y,22)}" fill="#ffb199"><title>${1992+i}</title></path>`:`<circle cx="${x}" cy="${y}" r="2.6" fill="#8be9e2" opacity=".6"><title>${1992+i}</title></circle>`).join('')
+  +`<path d="M0 ${H-70}q${W*.14} -60 ${W*.3} -22t${W*.3} -12 ${W*.4} 14V${H}H0z" fill="#0b3b45"/><path d="M0 ${H-30}q${W*.25} -40 ${W*.5} -8t${W*.5} -10V${H}H0z" fill="#061d24"/>`};
+mq.addEventListener('change',sky);sky();
+$('mini').innerHTML=Array.from({length:100},(_,i)=>`<circle cx="${98+r(i,5)*264}" cy="${32+r(i,6)*150}" r="${i<=n?2.1:1}" fill="${i===n?'#ff8a6b':i<n?'#ffe9c4':'#8be9e2'}"/>`).join('');
+}
+</script>
+</body>
 </html>
