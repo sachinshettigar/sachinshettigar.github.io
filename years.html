@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A hundred years</title>
+<meta name="description" content="A hundred stars, one for each year of a life.">
+<meta property="og:title" content="A hundred years">
+<meta property="og:description" content="A hundred stars, one for each year of a life.">
+<meta property="og:image" content="https://sachinshettigar.github.io/img/desk.webp">
+<link rel="icon" href="img/faces/layers.webp">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="dark night">
+<nav class="site" aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#playground">Playground</a><a href="index.html#contact">Contact</a></nav>
+<style>
+body.night{background:#082630}
+.night .foot{background:#061d24}
+.sky{background:linear-gradient(#082630,#14606b);padding-inline:0;padding-bottom:0}.sky .in{width:min(1180px,100% - 2*max(5vw,18px))}
+#stars{display:block;width:100%;height:auto;margin:20px 0 -1px}
+#stars .now{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.45}}
+</style>
+<section class="band sky" id="years"><div class="in">
+  <h1>A hundred years, one star each</h1>
+  <p>The first version of this site was a plain list of the years in a life. I kept the idea and gave it a sky. <span id="count"></span></p>
+</div><svg id="stars" role="img" aria-label="A sky of one hundred stars; the years already lived are lit"></svg></section>
+<footer class="foot"><div class="in"><a href="index.html">Sachin Shettigar</a><a href="emulator-studio.html">Emulator Studio</a><a href="watches.html">Watch faces</a><a href="puzzle.html">Puzzle</a><a href="desk.html">The desk</a><a href="years.html">A hundred years</a><a href="https://github.com/sachinshettigar">GitHub</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const mq=matchMedia('(max-width:640px)');
+const n=Math.max(0,Math.min(99,new Date().getFullYear()-1992)),r=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+$('count').textContent=`${n} are lit, one is glowing, ${99-n} are waiting.`;
+const sky=()=>{const w=mq.matches?10:20,h=100/w,W=w*60,H=h*(mq.matches?52:62)+150,P=[];
+  for(let i=0;i<100;i++)P.push([(i%w+.5)*60+(r(i,1)-.5)*34,30+(i/w|0)*(mq.matches?52:62)+(r(i,2)-.5)*34]);
+  $('stars').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const star=(x,y,s)=>`M${x} ${y-s}q${s*.16} ${s*.84} ${s} ${s}q${-s*.84} ${s*.16} ${-s} ${s}q${-s*.16} ${-s*.84} ${-s} ${-s}q${s*.84} ${-s*.16} ${s} ${-s}z`;
+  $('stars').innerHTML=P.map(([x,y],i)=>i<n?`<path d="${star(x,y,7+r(i,3)*7)}" fill="#ffe9c4"><title>${1992+i}</title></path>`:i===n?`<circle cx="${x}" cy="${y}" r="24" fill="#ff8a6b" opacity=".35"/><path class="now" d="${star(x,y,22)}" fill="#ffb199"><title>${1992+i}</title></path>`:`<circle cx="${x}" cy="${y}" r="2.6" fill="#8be9e2" opacity=".6"><title>${1992+i}</title></circle>`).join('')
+  +`<path d="M0 ${H-70}q${W*.14} -60 ${W*.3} -22t${W*.3} -12 ${W*.4} 14V${H}H0z" fill="#0b3b45"/><path d="M0 ${H-30}q${W*.25} -40 ${W*.5} -8t${W*.5} -10V${H}H0z" fill="#061d24"/>`};
+mq.addEventListener('change',sky);sky();
+}
+</script>
+</body>
+</html>

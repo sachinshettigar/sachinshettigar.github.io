@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emulator Studio</title>
+<meta name="description" content="Create, launch, track and share Android emulators from one small desktop app.">
+<meta property="og:title" content="Emulator Studio">
+<meta property="og:description" content="Create, launch, track and share Android emulators from one small desktop app.">
+<meta property="og:image" content="https://sachinshettigar.github.io/img/desk.webp">
+<link rel="icon" href="img/faces/layers.webp">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="dark emu">
+<nav class="site" aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#playground">Playground</a><a href="index.html#contact">Contact</a></nav>
+<style>
+body.emu{background:var(--teal)}
+.emu .band{padding-top:clamp(28px,4vw,56px)}
+.emu .big{border-radius:12px;box-shadow:0 26px 44px #0006}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px;margin:clamp(48px,6vw,80px) 0 0}
+.feat dt{font:600 23px/1.2 var(--head);color:var(--lamp)}.feat dd{margin:6px 0 0}
+.shots{background:#0a3841}
+.shots .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;margin-top:32px}
+.shots figure{margin:0}.shots img{border-radius:10px}.shots figcaption{margin-top:12px}.shots b{font:600 21px var(--head);display:block}
+.emu .shots.band{padding-top:clamp(52px,7vw,90px)}
+@media(max-width:640px){.shots .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band"><div class="in">
+  <div class="two"><div><h1>Emulator Studio</h1><p>Create, launch, track and share Android emulators from one small desktop app. No Android Studio needed.</p><p>Runs on macOS, Windows and Linux. Free and MIT licensed.</p><a class="cta" href="https://github.com/sachinshettigar/emumanager">View on GitHub</a></div>
+  <img class="big" src="img/emulator-studio.webp" width="1332" height="686" alt="Emulator Studio dashboard beside a running Pixel 7 Pro emulator"></div>
+  <dl class="feat"><div><dt>Starts from zero</dt><dd>Downloads only the SDK pieces it needs into its own folder, and reuses a full SDK if you have one.</dd></div><div><dt>Shows what is running</dt><dd>Live state for every emulator, with a logcat you can filter by level, tag or text.</dd></div><div><dt>Shares a setup</dt><dd>Export a small recipe file. A teammate imports it and gets the same emulator.</dd></div><div><dt>Checks your computer</dt><dd>Tells you whether hardware acceleration works, and what to change if it doesn't.</dd></div><div><dt>Under the hood</dt><dd>Rust and Tauri 2 for the core, with React, TypeScript and Tailwind CSS for the interface.</dd></div></dl>
+</div></section>
+<section class="band shots"><div class="in"><h2>A look inside</h2><div class="grid"><figure><img src="img/emu-dashboard.webp" width="1200" height="885" loading="lazy" alt="Emulator Studio Dashboard screen"><figcaption><b>Dashboard</b>Every emulator with its live state. Launch, stop or export from the row.</figcaption></figure><figure><img src="img/emu-create.webp" width="1200" height="885" loading="lazy" alt="Emulator Studio Create screen"><figcaption><b>Create</b>Pick a device by form factor, then a system image and hardware.</figcaption></figure><figure><img src="img/emu-dependencies.webp" width="1200" height="885" loading="lazy" alt="Emulator Studio Dependencies screen"><figcaption><b>Dependencies</b>The SDK pieces the app manages, and whether your computer is ready.</figcaption></figure><figure><img src="img/emu-profiles.webp" width="1200" height="885" loading="lazy" alt="Emulator Studio Profiles screen"><figcaption><b>Profiles</b>Drop in a recipe file to rebuild an emulator on your machine.</figcaption></figure></div></div></section>
+</main>
+<footer class="foot"><div class="in"><a href="index.html">Sachin Shettigar</a><a href="emulator-studio.html">Emulator Studio</a><a href="watches.html">Watch faces</a><a href="puzzle.html">Puzzle</a><a href="desk.html">The desk</a><a href="years.html">A hundred years</a><a href="https://github.com/sachinshettigar">GitHub</a></div></footer>
+</body>
+</html>

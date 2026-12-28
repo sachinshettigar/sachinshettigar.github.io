@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture puzzle</title>
+<meta name="description" content="A three by three picture puzzle. Drag or tap tiles to swap them.">
+<meta property="og:title" content="Picture puzzle">
+<meta property="og:description" content="A three by three picture puzzle. Drag or tap tiles to swap them.">
+<meta property="og:image" content="https://sachinshettigar.github.io/img/desk.webp">
+<link rel="icon" href="img/faces/layers.webp">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="puzpage">
+<nav class="site" aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#playground">Playground</a><a href="index.html#contact">Contact</a></nav>
+<style>
+body.puzpage{color-scheme:light;background:#ffdfb0;color:#4b1118}
+.puz{background:#ffdfb0;color:#4b1118}
+.puz .cta{background:#bf3222;color:#fff;border:0}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(100%,460px);margin:auto;padding:14px;background:#7a1f22;border-radius:10px;box-shadow:0 20px 34px #7a1f2255}
+#board button{border:0;padding:0;aspect-ratio:1;background:url(img/taj.svg) 0 0/300% 300%;touch-action:manipulation}
+#board .sel{outline:5px solid #14606b;outline-offset:-5px}
+#board.won{gap:0;transition:gap .4s}
+#say{font-weight:600;min-height:1.6em}
+</style>
+<section class="band puz" id="puzzle"><div class="in two">
+  <div><h1>One from 2017, still playable</h1>
+    <p>One of my early projects was an Angular picture puzzle with drag and drop. This is a fresh take on it. Drag a tile onto another, or tap two tiles to swap them.</p>
+    <p id="say" aria-live="polite"></p>
+    <button class="cta" id="mix">Shuffle</button>
+    <p><a href="https://github.com/sachinshettigar/Angular2-ImagePuzzle">The original on GitHub</a></p></div>
+  <div id="board"></div>
+</div></section>
+<footer class="foot"><div class="in"><a href="index.html">Sachin Shettigar</a><a href="emulator-studio.html">Emulator Studio</a><a href="watches.html">Watch faces</a><a href="puzzle.html">Puzzle</a><a href="desk.html">The desk</a><a href="years.html">A hundred years</a><a href="https://github.com/sachinshettigar">GitHub</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+let T=[0,1,2,3,4,5,6,7,8],sel=-1,moves=0,done=false;
+const names=['top left','top middle','top right','middle left','centre','middle right','bottom left','bottom middle','bottom right'];
+const draw=()=>{$('board').innerHTML=T.map((t,i)=>`<button draggable="${!done}" data-i="${i}" class="${i===sel?'sel':''}" aria-label="Piece from ${names[t]}, now ${names[i]}" style="background-position:${t%3*50}% ${(t/3|0)*50}%"></button>`).join('');$('board').classList.toggle('won',done)};
+const swap=(a,b)=>{sel=-1;if(a!==b){[T[a],T[b]]=[T[b],T[a]];moves++;done=T.every((t,i)=>t===i);$('say').textContent=done?`Solved in ${moves} swaps.`:`${moves} ${moves===1?'swap':'swaps'} so far`}draw()};
+const mix=()=>{do{T.sort(()=>Math.random()-.5)}while(T.filter((t,i)=>t!==i).length<7);sel=-1;moves=0;done=false;$('say').textContent='Every picture can be solved in eight swaps or fewer.';draw()};
+let from=-1;const at=e=>{const b=e.target.closest('button');return b?+b.dataset.i:-1};
+$('board').addEventListener('click',e=>{const i=at(e);if(i<0||done)return;if(sel<0){sel=i;draw()}else swap(sel,i);$('board').children[i].focus({preventScroll:true})});
+$('board').addEventListener('dragstart',e=>{from=at(e);e.dataTransfer.setData('text/plain','')});
+$('board').addEventListener('dragover',e=>e.preventDefault());
+$('board').addEventListener('drop',e=>{e.preventDefault();const i=at(e);if(i>=0&&from>=0&&!done)swap(from,i);from=-1});
+$('mix').addEventListener('click',mix);mix();
+}
+</script>
+</body>
+</html>
