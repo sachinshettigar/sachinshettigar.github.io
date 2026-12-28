@@ -4,19 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sachin Shettigar</title>
-<meta name="description" content="Sachin Shettigar, web and mobile developer.">
+<meta name="description" content="Sachin Shettigar, web and mobile developer. Tech and AI enthusiast.">
 <link rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plain.css">
 </head>
 <body>
+<style>
+.hero{position:relative;background:#ff5a30;color:#140500;color-scheme:light;--ink:#140500;--soft:#4a1505;--hot:#fff;overflow:hidden;min-height:min(760px,94vh);display:flex;flex-direction:column}
+.hero nav{width:100%;position:relative;z-index:1;margin:0 auto}
+.hero nav a:hover{color:#140500;text-decoration:underline}
+.hero :focus-visible{outline-color:#140500}
+.hero .say{width:100%;max-width:1180px;margin:auto;padding:24px 24px 72px;position:relative;z-index:1;pointer-events:none}
+.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:.98}
+.hero p{font-size:clamp(20px,2.3vw,28px);line-height:1.3;letter-spacing:-.02em;margin-top:24px;max-width:18em}
+#mind{position:absolute;inset:84px 0 0;width:100%;height:calc(100% - 84px)}
+.ask li{font-size:clamp(25px,3.7vw,44px);line-height:1.14;letter-spacing:-.035em;font-weight:500;padding:24px 0;border-top:1px solid var(--line);text-wrap:balance}
+.home{padding-top:0}
+@media(max-width:760px){.hero{min-height:0}.hero .say{padding:20px 24px 0}#mind{position:relative;inset:auto;height:104vw;max-height:560px}}
+</style>
+<header class="hero">
 <nav aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a><a href="https://github.com/sachinshettigar">GitHub</a></nav>
-<main>
-<h1>Sachin Shettigar <span>Web and mobile developer</span></h1>
+<div class="say"><h1>Sachin<br>Shettigar</h1><p>Web and mobile developer.<br>Tech and AI enthusiast.</p></div>
+<canvas id="mind" role="img" aria-label="A head in profile made of dots, with waves of thought spreading from it"></canvas>
+</header>
+<main class="home">
+<section>
+<h2>Questions on my mind</h2>
+<ul class="ask">
+<li>When agents can do the work, what should people still decide?</li>
+<li>Do language models really need tokens?</li>
+<li>What does an app look like when it is made for one person?</li>
+</ul>
+</section>
 
 <section>
-<h2>Skills</h2>
-<p class="big">React, React Native, TypeScript, Rust, Tauri, Wear OS</p>
+<h2>Building with</h2>
+<p class="big">React, React Native, TypeScript, Rust, Tauri, Wear OS and AI coding agents</p>
 </section>
 
 <section>
@@ -32,5 +56,49 @@
 <p class="big"><a href="https://github.com/sachinshettigar">github.com/sachinshettigar</a></p>
 </section>
 </main>
+<script>
+{
+// The head is painted once in greys on a hidden canvas, then redrawn as dots sized by brightness.
+const cv=document.getElementById('mind'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const HEAD='M140 520C142 460 170 440 166 402C160 388 140 390 118 388C98 386 90 372 95 356C97 348 93 343 88 339C84 333 86 327 91 323C80 318 78 309 86 303C89 297 87 291 85 287C74 286 57 282 55 271C55 260 72 240 80 218C84 206 80 198 78 188C70 108 122 38 216 34C322 30 374 110 363 202C357 256 330 282 327 322C325 376 352 418 440 446L440 520Z';
+let dots=[],W,H,k,ox,oy,mx=-999,my=-999,seen=true;
+const build=()=>{
+  const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;if(!W)return;
+  cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const small=W<760;k=small?Math.min(W/430,H/500):Math.min(H/515,W*.52/400);
+  ox=small?(W-430*k)/2:Math.max(W*.47,W/2+590-430*k-10);oy=H-500*k;
+  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true});
+  c.translate(ox,oy);c.scale(k,k);const p=new Path2D(HEAD);c.save();c.clip(p);
+  let g=c.createLinearGradient(60,0,400,0);g.addColorStop(0,'#fff');g.addColorStop(.45,'#bbb');g.addColorStop(1,'#666');c.fillStyle=g;c.fillRect(0,0,460,520);
+  const blob=(x,y,r,a,v)=>{const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${v},${v},${v},${a})`);q.addColorStop(1,`rgba(${v},${v},${v},0)`);c.fillStyle=q;c.fillRect(0,0,460,520)};
+  blob(122,232,34,.75,40);blob(200,400,75,.75,30);blob(150,300,46,.55,255);blob(252,246,30,.6,40);blob(330,380,80,.4,40);
+  c.strokeStyle='#fff';c.lineWidth=9;c.beginPath();c.ellipse(254,244,17,28,.15,0,7);c.stroke();
+  c.strokeStyle='#222';c.lineWidth=7;c.beginPath();c.moveTo(92,232);c.quadraticCurveTo(108,242,126,232);c.stroke();c.beginPath();c.moveTo(84,322);c.lineTo(116,321);c.stroke();c.restore();
+  const px=c.getImageData(0,0,o.width,o.height).data,s=Math.max(7,9.4*k/1.5);dots=[];
+  for(let j=0,y=s/2;y<H;y+=s*.866,j++)for(let x=j%2?s:s/2;x<W;x+=s){
+    const i=((y|0)*o.width+(x|0))*4,inside=px[i+3]>120,fade=small?1:Math.min(1,Math.max(0,(x-W*.46)/(W*.2)))*Math.min(1,y/70);
+    if(inside||fade>0)dots.push([x,y,inside?s*(.16+.36*px[i]/255):s*.07*fade,inside])}
+};
+const draw=t=>{
+  cx.clearRect(0,0,W,H);const bx=ox+222*k,by=oy+138*k,R=[0,1,2].map(i=>((t/5200+i/3)%1));
+  for(const lit of[0,1]){cx.fillStyle=lit?'#fff':'#140500';cx.beginPath();
+    for(const[x,y,r,inside]of dots){
+      const dx=x-bx,dy=y-by,q=Math.hypot(dx,dy)/k;let w=0;
+      for(const f of R){const e=(q-f*520)/11;if(e>-3&&e<3)w=Math.max(w,Math.exp(-e*e)*(1-f)*(inside&&(q>150)?.45:1))}
+      const m=Math.hypot(x-mx,y-my)/k;if(m<54)w=Math.max(w,1-m/54);
+      if((w>.42)!==!!lit)continue;
+      const z=r+w*(inside?.5:2)*Math.min(k,1.5);cx.moveTo(x+z,y);cx.arc(x,y,z,0,6.284)}
+    cx.fill()}
+};
+let last=0;const loop=t=>{if(seen&&!still.matches){if(t-last>30){last=t;draw(t)}requestAnimationFrame(loop)}};
+const start=()=>{build();draw(3100)};
+const ro=new ResizeObserver(start);ro.observe(cv);
+const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!seen){seen=true;requestAnimationFrame(loop)}seen=v});io.observe(cv);
+const hero=cv.parentNode;
+hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;if(still.matches)draw(3100)});
+hero.addEventListener('pointerleave',()=>{mx=my=-999});
+start();requestAnimationFrame(loop);
+}
+</script>
 </body>
 </html>
