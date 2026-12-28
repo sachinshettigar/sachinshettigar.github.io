@@ -4,65 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sachin Shettigar</title>
-<meta name="description" content="Hi, I’m Sachin. Forever curious about new tech, and building web and mobile apps that solve real problems.">
+<meta name="description" content="Sachin Shettigar, engineer &amp; builder. Forever curious about new tech, and always looking for ways to turn it into something genuinely useful for people.">
 <meta property="og:title" content="Sachin Shettigar">
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plain.css">
 </head>
 <body>
 <style>
-.home{padding-top:clamp(32px,7vh,80px)}
-.home h1{font-size:clamp(42px,6.4vw,72px);letter-spacing:-.035em;line-height:1.02}
-.role{font-size:clamp(20px,2.2vw,25px);color:var(--soft);margin-top:10px}
-.lead{font-size:clamp(20px,2.1vw,24px);line-height:1.5;max-width:31em;margin-top:28px}
-.home section{margin-top:clamp(72px,9vw,120px)}
-.home h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;margin-bottom:26px}
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}
-.work a{text-decoration:none;display:block}.work .wide{grid-column:1/-1}
-.pic{display:grid;place-items:center;overflow:hidden;border-radius:16px;aspect-ratio:4/3;padding:8%}
-.wide .pic{aspect-ratio:auto;padding:clamp(18px,5vw,60px) clamp(18px,6vw,80px) 0}
-.pic img{display:block;width:100%;height:auto}
-.wide .pic img{border-radius:10px 10px 0 0}
-.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;width:min(66%,300px)}
-.puz img{width:min(72%,250px);border-radius:8px}
-.work h3{font-size:22px;letter-spacing:-.01em;margin-top:18px}.work p{color:var(--soft);margin-top:2px}
-.work a:hover h3{color:var(--hot)}
-.post{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;text-decoration:none;padding:18px 0;border-block:1px solid var(--line)}
-.post b{font-weight:600;font-size:20px}.post span{color:var(--soft)}.post:hover b{color:var(--hot)}
-.about{max-width:42em}.about p+p{margin-top:18px}
-.end{border-top:1px solid var(--line)}.end nav a:first-child{font-size:inherit;color:var(--soft);font-weight:500}
-@media(max-width:640px){.work{grid-template-columns:minmax(0,1fr)}}
+.wrap{max-width:1160px;margin:auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,88px)}
+.side{position:sticky;top:0;height:100vh;min-height:600px;padding:96px 0 72px;display:flex;flex-direction:column}
+.side h1{font-size:clamp(38px,4.5vw,54px);line-height:1.04}
+.role{font-size:21px;font-weight:500;color:var(--ink);margin:12px 0 20px}
+.lead{max-width:21em;font-size:18px}
+.jump{display:grid;gap:0;margin:56px 0 0;padding:0;max-width:none}
+.jump a,.jump a:first-child{margin:0;gap:16px;font-size:15px;font-weight:500;color:var(--soft);justify-self:start}
+.jump a::before{content:"";width:32px;height:1px;background:#4a5863;transition:width .25s,background .25s}
+.jump a:hover,.jump a[aria-current]{color:var(--ink)}
+.jump a:hover::before,.jump a[aria-current]::before{width:64px;background:var(--ink)}
+.out{display:flex;flex-wrap:wrap;gap:0 24px;margin:auto 0 0;padding:32px 0 0;max-width:none}
+.out a,.out a:first-child{margin:0;width:auto;color:var(--soft);font-weight:500;font-size:16px}.out a:hover{color:var(--hot)}
+.wrap main{padding:96px 0 72px;max-width:none;margin:0}
+.wrap section{margin:0;scroll-margin-top:96px}.wrap section+section{margin-top:104px}
+#about p+p{margin-top:18px}#about strong{color:var(--ink);font-weight:500}
+@media(min-width:901px){.wrap main h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.list{margin:0 -22px}
+.list a{display:block;padding:20px 22px;border-radius:12px;text-decoration:none;transition:background .2s}
+.list a:hover{background:#141d24}.list li+li{margin-top:8px}
+.list h3{font-size:18px}.list h3 span{display:inline-block;margin-left:8px;color:var(--hot);transition:transform .2s}
+.list a:hover h3{color:var(--hot)}.list a:hover h3 span{transform:translateX(4px)}
+.list p{margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px!important}
+.tags i{font:500 14px/1.5 Inter,sans-serif;color:var(--hot);background:#12302b;border-radius:99px;padding:3px 12px}
+.all{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;color:var(--ink);font-weight:500;text-decoration-color:#4a5863}
+.all:hover{color:var(--hot)}
+@media(max-width:900px){.wrap{display:block;padding:0 24px}.side{position:static;height:auto;min-height:0;padding:64px 0 0}.jump{display:none}.out{padding-top:20px}.wrap main{padding:64px 0 72px}.wrap section+section{margin-top:72px}.wrap section{scroll-margin-top:24px}}
 </style>
-<nav aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a></nav>
-<main class="home">
+<div class="wrap">
+<header class="side">
 <h1>Sachin Shettigar</h1>
-<p class="role">Web and mobile developer</p>
+<p class="role">Engineer &amp; builder</p>
 <p class="lead">Forever curious about new tech, and always looking for ways to turn it into something genuinely useful for people.</p>
-
-<section id="work">
-<h2>Things I’ve built</h2>
-<div class="work">
-<a class="wide" href="emulator-studio.html"><div class="pic" style="background:#0f4d57"><img src="img/emulator-studio.webp" width="1332" height="686" alt="Emulator Studio beside a running Android emulator"></div><h3>Emulator Studio</h3><p>A desktop app for running Android emulators without Android Studio.</p></a>
-<a href="watches.html"><div class="pic" style="background:#4b1118"><div class="faces"><img src="img/faces/synth.webp" width="256" height="256" alt=""><img src="img/faces/ocean.webp" width="256" height="256" alt=""><img src="img/faces/skeleton.webp" width="256" height="256" alt=""><img src="img/faces/crater.webp" width="256" height="256" alt=""><img src="img/faces/roman.webp" width="256" height="256" alt=""><img src="img/faces/mountain.webp" width="256" height="256" alt=""><img src="img/faces/calemer.webp" width="256" height="256" alt=""><img src="img/faces/pagoda.webp" width="256" height="256" alt=""><img src="img/faces/warp.webp" width="256" height="256" alt=""></div></div><h3>Watch faces</h3><p>42 original faces for Wear OS.</p></a>
-<a href="puzzle.html"><div class="pic puz" style="background:#ffdfb0"><img src="img/taj.svg" width="360" height="360" alt="Illustration of the Taj Mahal at dusk"></div><h3>Picture puzzle</h3><p>A small drag and drop game.</p></a>
-</div>
-</section>
-
+<nav class="jump" aria-label="On this page"><a href="#about" aria-current="true">About</a><a href="#projects">Projects</a><a href="#writing">Writing</a></nav>
+<nav class="out" aria-label="More"><a href="https://github.com/sachinshettigar">GitHub</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a></nav>
+</header>
+<main>
 <section id="about">
-<h2>About me</h2>
-<div class="about">
+<h2>About</h2>
 <p>Hi, I’m Sachin. I’ve always loved figuring out how new technology works and what becomes possible when you put it to good use. I spend my time exploring what’s new and building web and mobile apps to solve the kinds of problems people actually run into.</p>
-<p>The project that means the most to me is a logistics solution I built for both web and mobile, serving thousands of end users. Watching an idea turn into a real app that many people rely on is what I’m proudest of, and it’s what keeps me excited to explore and build the next thing.</p>
+<p>The project that means the most to me is a <strong>logistics solution</strong> I built for both web and mobile, serving <strong>thousands of end users</strong>. Watching an idea turn into a real app that many people rely on is what I’m proudest of, and it’s what keeps me excited to explore and build the next thing.</p>
 <p>As AI keeps evolving, I believe humans will evolve even more. We will stretch further, imagine bigger, and become more complex, more creative, and more extraordinary than we’ve ever been.</p>
-</div>
 </section>
-
+<section id="projects">
+<h2>Projects</h2>
+<ul class="list">
+<li><a href="emulator-studio.html"><h3>Emulator Studio<span aria-hidden="true">→</span></h3><p>A desktop app for running Android emulators without Android Studio.</p><p class="tags"><i>Rust</i><i>Tauri</i><i>React</i><i>TypeScript</i></p></a></li>
+<li><a href="watches.html"><h3>Watch faces<span aria-hidden="true">→</span></h3><p>42 original faces for Wear OS, served to my own Face Store app.</p><p class="tags"><i>Wear OS</i></p></a></li>
+<li><a href="puzzle.html"><h3>Picture puzzle<span aria-hidden="true">→</span></h3><p>A small drag and drop game, first written in 2017.</p><p class="tags"><i>Angular</i><i>JavaScript</i></p></a></li>
+</ul>
+<a class="all" href="projects.html">See all projects</a>
+</section>
 <section id="writing">
 <h2>Writing</h2>
-<a class="post" href="android-emulator-without-android-studio.html"><b>Android emulators without Android Studio</b><span>December 2026</span></a>
+<ul class="list">
+<li><a href="android-emulator-without-android-studio.html"><h3>Android emulators without Android Studio<span aria-hidden="true">→</span></h3><p>December 2026</p></a></li>
+</ul>
 </section>
 </main>
-<footer class="end"><nav aria-label="Footer"><a href="https://github.com/sachinshettigar">See my code on GitHub</a></nav></footer>
+</div>
+<script>
+{
+// Mark the section being read in the side menu.
+const links=[...document.querySelectorAll('.jump a')],secs=links.map(a=>document.querySelector(a.hash));
+const mark=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});if(end)k=secs.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+}
+</script>
 </body>
 </html>
