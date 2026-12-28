@@ -10,81 +10,16 @@
 </head>
 <body>
 <style>
-nav a:first-child{margin:0;font-weight:400;width:auto}
-.wall{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(5px,.7vw,10px);max-width:1240px;margin:36px auto 0;padding-inline:20px}
-.wall img{width:100%;height:auto;display:block}
-.cap{max-width:760px;margin:14px auto 0;padding-inline:20px;color:var(--soft);font-size:15px}
-.hi{max-width:760px;margin:auto;padding:40px 20px 0}.rest{padding-top:0}
-@media(max-width:800px){.wall{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.home{padding-top:min(26vh,220px)}
+.home nav{padding:36px 0 0;margin:0;gap:0 24px}
+.home nav a:first-child{margin:0;font-weight:400;width:auto}
+.home nav a{text-decoration:underline;text-decoration-color:var(--soft)}
+.home nav a:hover{text-decoration-color:currentColor}
 </style>
-<nav aria-label="Main"><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a><a href="https://github.com/sachinshettigar">GitHub</a></nav>
-<header class="hi">
+<main class="home">
 <h1>Sachin Shettigar</h1>
 <p>Web and mobile developer. Tech and AI enthusiast.</p>
-</header>
-<div class="wall">
-<img src="img/faces/crater.webp" width="256" height="256" alt="" title="Crater">
-<img src="img/faces/dome.webp" width="256" height="256" alt="" title="Dome">
-<img src="img/faces/pagoda.webp" width="256" height="256" alt="" title="Endless Pagoda">
-<img src="img/faces/infinite.webp" width="256" height="256" alt="" title="Infinite Tunnel">
-<img src="img/faces/fortress.webp" width="256" height="256" alt="" title="Infinity Fortress">
-<img src="img/faces/rings.webp" width="256" height="256" alt="" title="Light Rings">
-<img src="img/faces/synth.webp" width="256" height="256" alt="" title="Neon Horizon">
-<img src="img/faces/orbit.webp" width="256" height="256" alt="" title="Orbit">
-<img src="img/faces/layers.webp" width="256" height="256" alt="" title="Paper Layers">
-<img src="img/faces/pit.webp" width="256" height="256" alt="" title="Pit Steps">
-<img src="img/faces/cubes.webp" width="256" height="256" alt="" title="Tumbling Cubes">
-<img src="img/faces/warp.webp" width="256" height="256" alt="" title="Warp Space">
-<img src="img/faces/ziggurat.webp" width="256" height="256" alt="" title="Ziggurat">
-<img src="img/faces/calchamp.webp" width="256" height="256" alt="" title="Calendar Champagne">
-<img src="img/faces/calemer.webp" width="256" height="256" alt="" title="Calendar Emerald">
-<img src="img/faces/calmid.webp" width="256" height="256" alt="" title="Calendar Midnight">
-<img src="img/faces/champagne.webp" width="256" height="256" alt="" title="Champagne">
-<img src="img/faces/emerald.webp" width="256" height="256" alt="" title="Emerald">
-<img src="img/faces/midnight.webp" width="256" height="256" alt="" title="Midnight Blue">
-<img src="img/faces/onyx.webp" width="256" height="256" alt="" title="Onyx">
-<img src="img/faces/silver.webp" width="256" height="256" alt="" title="Silver">
-<img src="img/faces/slate.webp" width="256" height="256" alt="" title="Slate Grey">
-<img src="img/faces/bauhaus.webp" width="256" height="256" alt="" title="Bauhaus">
-<img src="img/faces/dress.webp" width="256" height="256" alt="" title="Dress Ivory">
-<img src="img/faces/executive.webp" width="256" height="256" alt="" title="Executive">
-<img src="img/faces/roman.webp" width="256" height="256" alt="" title="Roman">
-<img src="img/faces/skeleton.webp" width="256" height="256" alt="" title="Skeleton">
-<img src="img/faces/mountain.webp" width="256" height="256" alt="" title="Dawn Ridge">
-<img src="img/faces/ocean.webp" width="256" height="256" alt="" title="Deep Ocean">
-<img src="img/faces/dunes.webp" width="256" height="256" alt="" title="Desert Dunes">
-<img src="img/faces/forest.webp" width="256" height="256" alt="" title="Misty Forest">
-<img src="img/faces/nightlume.webp" width="256" height="256" alt="" title="Night Lume">
-<img src="img/faces/nightred.webp" width="256" height="256" alt="" title="Night Red">
-<img src="img/faces/connect.webp" width="256" height="256" alt="" title="Connector">
-<img src="img/faces/fighter.webp" width="256" height="256" alt="" title="Fighter">
-<img src="img/faces/lifter.webp" width="256" height="256" alt="" title="Lifter">
-<img src="img/faces/runner.webp" width="256" height="256" alt="" title="Runner">
-<img src="img/faces/traveler.webp" width="256" height="256" alt="" title="24H Traveler">
-<img src="img/faces/diver.webp" width="256" height="256" alt="" title="Diver">
-<img src="img/faces/field.webp" width="256" height="256" alt="" title="Field">
-<img src="img/faces/pilot.webp" width="256" height="256" alt="" title="Pilot">
-<img src="img/faces/racing.webp" width="256" height="256" alt="" title="Racing Chrono">
-</div>
-<p class="cap"><a href="watches.html">Watch faces</a> I made for Wear OS.</p>
-<main class="rest">
-<section>
-<h2>Work with</h2>
-<p>React, React Native, TypeScript, Rust, Tauri, Wear OS</p>
-</section>
-
-<section>
-<h2>For fun</h2>
-<ul class="rows">
-<li><a href="desk.html"><h3>The desk</h3><p>Lamp, watch and monitor you can click</p></a></li>
-<li><a href="years.html"><h3>A hundred years</h3><p>One star per year</p></a></li>
-</ul>
-</section>
-
-<section>
-<h2>Contact</h2>
-<p><a href="https://github.com/sachinshettigar">github.com/sachinshettigar</a></p>
-</section>
+<nav aria-label="Main"><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a><a href="https://github.com/sachinshettigar">GitHub</a></nav>
 </main>
 </body>
 </html>
