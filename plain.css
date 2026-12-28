@@ -11,15 +11,26 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 nav a:first-child{margin-right:auto;color:var(--ink);font-weight:600}
 nav a:hover,nav [aria-current]{color:var(--hot)}
 .nav-mark{width:18px;height:24px;margin-right:10px;color:var(--hot);flex-shrink:0;display:inline-block;background:currentColor;-webkit-mask:url(img/silhouette.svg) center/contain no-repeat;mask:url(img/silhouette.svg) center/contain no-repeat}
-.theme-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;width:64px;height:34px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card-hover);color:var(--soft);cursor:pointer;transition:border-color .2s,background-color .2s;flex-shrink:0}
+.theme-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;width:66px;height:34px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#131c26;color:var(--soft);cursor:pointer;transition:border-color .2s,background-color .25s;flex-shrink:0}
+:root[data-theme="light"] .theme-toggle{background:#e2ece9}
 .theme-toggle:hover{border-color:var(--hot)}
-.theme-thumb{position:absolute;top:3px;left:4px;width:26px;height:26px;border-radius:999px;background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0 / .22);transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s}
-:root[data-theme="light"] .theme-thumb{transform:translateX(28px)}
-.theme-toggle svg{position:relative;z-index:1;width:15px;height:15px;display:block;transition:color .2s,opacity .2s}
-.theme-toggle .icon-moon{color:var(--hot);opacity:1}
-.theme-toggle .icon-sun{color:var(--soft);opacity:.5}
-:root[data-theme="light"] .theme-toggle .icon-moon{color:var(--soft);opacity:.5}
-:root[data-theme="light"] .theme-toggle .icon-sun{color:var(--hot);opacity:1}
+.theme-thumb{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:999px;background:#1d2a38;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 10px rgb(255 255 255 / .18);transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,box-shadow .25s}
+:root[data-theme="light"] .theme-thumb{transform:translateX(32px);background:#ffffff;box-shadow:0 1px 3px rgb(12 17 22 / .14),0 0 10px rgb(251 191 36 / .42)}
+.theme-toggle svg{position:relative;z-index:1;width:18px;height:18px;display:block;overflow:visible;transition:opacity .25s,transform .25s,filter .25s}
+.theme-toggle .icon-moon{opacity:1;filter:drop-shadow(0 0 4px rgb(255 255 255 / .45))}
+.theme-toggle .moon-halo{fill:#ffffff;opacity:.16;transition:opacity .25s,fill .25s}
+.theme-toggle .moon-back{fill:#cbd5e1;opacity:.28;transition:opacity .25s,fill .25s}
+.theme-toggle .moon-face{fill:#ffffff;transition:fill .25s}
+.theme-toggle .moon-crater{fill:#cbd5e1;opacity:.65}
+.theme-toggle .icon-sun{opacity:.5;transform:scale(.9)}
+.theme-toggle .sun-halo{fill:#fde047;opacity:0;transition:opacity .25s}
+.theme-toggle .sun-core{fill:#facc15;stroke:#f59e0b;stroke-width:1.1}
+.theme-toggle .sun-rays{stroke:#fbbf24;stroke-width:2;stroke-linecap:round}
+:root[data-theme="light"] .theme-toggle .icon-moon{opacity:.78;transform:scale(.9);filter:drop-shadow(0 1px 1px rgb(15 23 42 / .25))}
+:root[data-theme="light"] .theme-toggle .moon-halo{fill:#94a3b8;opacity:.22}
+:root[data-theme="light"] .theme-toggle .moon-back{fill:#64748b;opacity:.34}
+:root[data-theme="light"] .theme-toggle .icon-sun{opacity:1;transform:scale(1);filter:drop-shadow(0 0 4px rgb(250 204 21 / .6))}
+:root[data-theme="light"] .theme-toggle .sun-halo{opacity:.28}
 main{padding-block:48px 112px}
 h1{font-size:clamp(34px,5vw,48px);line-height:1.1;letter-spacing:-.035em;font-weight:600;color:var(--ink);text-wrap:balance}
 h2{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:12px}
