@@ -6,99 +6,85 @@
 <title>Sachin Shettigar</title>
 <meta name="description" content="Sachin Shettigar, web and mobile developer. Tech and AI enthusiast.">
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plain.css">
 </head>
 <body>
 <style>
-.hero{position:relative;background:#ff5a30;color:#140500;color-scheme:light;--ink:#140500;--soft:#4a1505;--hot:#fff;overflow:hidden;min-height:min(760px,94vh);display:flex;flex-direction:column}
-.hero nav{width:100%;position:relative;z-index:1;margin:0 auto}
-.hero nav a:hover{color:#140500;text-decoration:underline}
-.hero :focus-visible{outline-color:#140500}
-.hero .say{width:100%;max-width:1180px;margin:auto;padding:24px 24px 72px;position:relative;z-index:1;pointer-events:none}
-.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:.98}
-.hero p{font-size:clamp(20px,2.3vw,28px);line-height:1.3;letter-spacing:-.02em;margin-top:24px;max-width:18em}
-#mind{position:absolute;inset:84px 0 0;width:100%;height:calc(100% - 84px)}
-.ask li{font-size:clamp(25px,3.7vw,44px);line-height:1.14;letter-spacing:-.035em;font-weight:500;padding:24px 0;border-top:1px solid var(--line);text-wrap:balance}
-.home{padding-top:0}
-@media(max-width:760px){.hero{min-height:0}.hero .say{padding:20px 24px 0}#mind{position:relative;inset:auto;height:104vw;max-height:560px}}
+nav a:first-child{margin:0;font-weight:400;width:auto}
+.wall{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(5px,.7vw,10px);max-width:1240px;margin:36px auto 0;padding-inline:20px}
+.wall img{width:100%;height:auto;display:block}
+.cap{max-width:760px;margin:14px auto 0;padding-inline:20px;color:var(--soft);font-size:15px}
+.hi{max-width:760px;margin:auto;padding:40px 20px 0}.rest{padding-top:0}
+@media(max-width:800px){.wall{grid-template-columns:repeat(7,minmax(0,1fr))}}
 </style>
-<header class="hero">
-<nav aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a><a href="https://github.com/sachinshettigar">GitHub</a></nav>
-<div class="say"><h1>Sachin<br>Shettigar</h1><p>Web and mobile developer.<br>Tech and AI enthusiast.</p></div>
-<canvas id="mind" role="img" aria-label="A head in profile made of dots, with waves of thought spreading from it"></canvas>
+<nav aria-label="Main"><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="uses.html">Uses</a><a href="links.html">Links</a><a href="https://github.com/sachinshettigar">GitHub</a></nav>
+<header class="hi">
+<h1>Sachin Shettigar</h1>
+<p>Web and mobile developer. Tech and AI enthusiast.</p>
 </header>
-<main class="home">
+<div class="wall">
+<img src="img/faces/crater.webp" width="256" height="256" alt="" title="Crater">
+<img src="img/faces/dome.webp" width="256" height="256" alt="" title="Dome">
+<img src="img/faces/pagoda.webp" width="256" height="256" alt="" title="Endless Pagoda">
+<img src="img/faces/infinite.webp" width="256" height="256" alt="" title="Infinite Tunnel">
+<img src="img/faces/fortress.webp" width="256" height="256" alt="" title="Infinity Fortress">
+<img src="img/faces/rings.webp" width="256" height="256" alt="" title="Light Rings">
+<img src="img/faces/synth.webp" width="256" height="256" alt="" title="Neon Horizon">
+<img src="img/faces/orbit.webp" width="256" height="256" alt="" title="Orbit">
+<img src="img/faces/layers.webp" width="256" height="256" alt="" title="Paper Layers">
+<img src="img/faces/pit.webp" width="256" height="256" alt="" title="Pit Steps">
+<img src="img/faces/cubes.webp" width="256" height="256" alt="" title="Tumbling Cubes">
+<img src="img/faces/warp.webp" width="256" height="256" alt="" title="Warp Space">
+<img src="img/faces/ziggurat.webp" width="256" height="256" alt="" title="Ziggurat">
+<img src="img/faces/calchamp.webp" width="256" height="256" alt="" title="Calendar Champagne">
+<img src="img/faces/calemer.webp" width="256" height="256" alt="" title="Calendar Emerald">
+<img src="img/faces/calmid.webp" width="256" height="256" alt="" title="Calendar Midnight">
+<img src="img/faces/champagne.webp" width="256" height="256" alt="" title="Champagne">
+<img src="img/faces/emerald.webp" width="256" height="256" alt="" title="Emerald">
+<img src="img/faces/midnight.webp" width="256" height="256" alt="" title="Midnight Blue">
+<img src="img/faces/onyx.webp" width="256" height="256" alt="" title="Onyx">
+<img src="img/faces/silver.webp" width="256" height="256" alt="" title="Silver">
+<img src="img/faces/slate.webp" width="256" height="256" alt="" title="Slate Grey">
+<img src="img/faces/bauhaus.webp" width="256" height="256" alt="" title="Bauhaus">
+<img src="img/faces/dress.webp" width="256" height="256" alt="" title="Dress Ivory">
+<img src="img/faces/executive.webp" width="256" height="256" alt="" title="Executive">
+<img src="img/faces/roman.webp" width="256" height="256" alt="" title="Roman">
+<img src="img/faces/skeleton.webp" width="256" height="256" alt="" title="Skeleton">
+<img src="img/faces/mountain.webp" width="256" height="256" alt="" title="Dawn Ridge">
+<img src="img/faces/ocean.webp" width="256" height="256" alt="" title="Deep Ocean">
+<img src="img/faces/dunes.webp" width="256" height="256" alt="" title="Desert Dunes">
+<img src="img/faces/forest.webp" width="256" height="256" alt="" title="Misty Forest">
+<img src="img/faces/nightlume.webp" width="256" height="256" alt="" title="Night Lume">
+<img src="img/faces/nightred.webp" width="256" height="256" alt="" title="Night Red">
+<img src="img/faces/connect.webp" width="256" height="256" alt="" title="Connector">
+<img src="img/faces/fighter.webp" width="256" height="256" alt="" title="Fighter">
+<img src="img/faces/lifter.webp" width="256" height="256" alt="" title="Lifter">
+<img src="img/faces/runner.webp" width="256" height="256" alt="" title="Runner">
+<img src="img/faces/traveler.webp" width="256" height="256" alt="" title="24H Traveler">
+<img src="img/faces/diver.webp" width="256" height="256" alt="" title="Diver">
+<img src="img/faces/field.webp" width="256" height="256" alt="" title="Field">
+<img src="img/faces/pilot.webp" width="256" height="256" alt="" title="Pilot">
+<img src="img/faces/racing.webp" width="256" height="256" alt="" title="Racing Chrono">
+</div>
+<p class="cap"><a href="watches.html">Watch faces</a> I made for Wear OS.</p>
+<main class="rest">
 <section>
-<h2>Questions on my mind</h2>
-<ul class="ask">
-<li>When agents can do the work, what should people still decide?</li>
-<li>Do language models really need tokens?</li>
-<li>What does an app look like when it is made for one person?</li>
-</ul>
-</section>
-
-<section>
-<h2>Building with</h2>
-<p class="big">React, React Native, TypeScript, Rust, Tauri, Wear OS and AI coding agents</p>
+<h2>Work with</h2>
+<p>React, React Native, TypeScript, Rust, Tauri, Wear OS</p>
 </section>
 
 <section>
 <h2>For fun</h2>
 <ul class="rows">
-<li><a href="desk.html"><h3>The desk</h3><p>A lamp, a watch and a monitor that all work.</p></a></li>
-<li><a href="years.html"><h3>A hundred years</h3><p>A life as a night sky.</p></a></li>
+<li><a href="desk.html"><h3>The desk</h3><p>Lamp, watch and monitor you can click</p></a></li>
+<li><a href="years.html"><h3>A hundred years</h3><p>One star per year</p></a></li>
 </ul>
 </section>
 
-<section id="contact">
+<section>
 <h2>Contact</h2>
-<p class="big"><a href="https://github.com/sachinshettigar">github.com/sachinshettigar</a></p>
+<p><a href="https://github.com/sachinshettigar">github.com/sachinshettigar</a></p>
 </section>
 </main>
-<script>
-{
-// The head is painted once in greys on a hidden canvas, then redrawn as dots sized by brightness.
-const cv=document.getElementById('mind'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const HEAD='M140 520C142 460 170 440 166 402C160 388 140 390 118 388C98 386 90 372 95 356C97 348 93 343 88 339C84 333 86 327 91 323C80 318 78 309 86 303C89 297 87 291 85 287C74 286 57 282 55 271C55 260 72 240 80 218C84 206 80 198 78 188C70 108 122 38 216 34C322 30 374 110 363 202C357 256 330 282 327 322C325 376 352 418 440 446L440 520Z';
-let dots=[],W,H,k,ox,oy,mx=-999,my=-999,seen=true;
-const build=()=>{
-  const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;if(!W)return;
-  cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const small=W<760;k=small?Math.min(W/430,H/500):Math.min(H/515,W*.52/400);
-  ox=small?(W-430*k)/2:Math.max(W*.47,W/2+590-430*k-10);oy=H-500*k;
-  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true});
-  c.translate(ox,oy);c.scale(k,k);const p=new Path2D(HEAD);c.save();c.clip(p);
-  let g=c.createLinearGradient(60,0,400,0);g.addColorStop(0,'#fff');g.addColorStop(.45,'#bbb');g.addColorStop(1,'#666');c.fillStyle=g;c.fillRect(0,0,460,520);
-  const blob=(x,y,r,a,v)=>{const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${v},${v},${v},${a})`);q.addColorStop(1,`rgba(${v},${v},${v},0)`);c.fillStyle=q;c.fillRect(0,0,460,520)};
-  blob(122,232,34,.75,40);blob(200,400,75,.75,30);blob(150,300,46,.55,255);blob(252,246,30,.6,40);blob(330,380,80,.4,40);
-  c.strokeStyle='#fff';c.lineWidth=9;c.beginPath();c.ellipse(254,244,17,28,.15,0,7);c.stroke();
-  c.strokeStyle='#222';c.lineWidth=7;c.beginPath();c.moveTo(92,232);c.quadraticCurveTo(108,242,126,232);c.stroke();c.beginPath();c.moveTo(84,322);c.lineTo(116,321);c.stroke();c.restore();
-  const px=c.getImageData(0,0,o.width,o.height).data,s=Math.max(7,9.4*k/1.5);dots=[];
-  for(let j=0,y=s/2;y<H;y+=s*.866,j++)for(let x=j%2?s:s/2;x<W;x+=s){
-    const i=((y|0)*o.width+(x|0))*4,inside=px[i+3]>120,fade=small?1:Math.min(1,Math.max(0,(x-W*.46)/(W*.2)))*Math.min(1,y/70);
-    if(inside||fade>0)dots.push([x,y,inside?s*(.16+.36*px[i]/255):s*.07*fade,inside])}
-};
-const draw=t=>{
-  cx.clearRect(0,0,W,H);const bx=ox+222*k,by=oy+138*k,R=[0,1,2].map(i=>((t/5200+i/3)%1));
-  for(const lit of[0,1]){cx.fillStyle=lit?'#fff':'#140500';cx.beginPath();
-    for(const[x,y,r,inside]of dots){
-      const dx=x-bx,dy=y-by,q=Math.hypot(dx,dy)/k;let w=0;
-      for(const f of R){const e=(q-f*520)/11;if(e>-3&&e<3)w=Math.max(w,Math.exp(-e*e)*(1-f)*(inside&&(q>150)?.45:1))}
-      const m=Math.hypot(x-mx,y-my)/k;if(m<54)w=Math.max(w,1-m/54);
-      if((w>.42)!==!!lit)continue;
-      const z=r+w*(inside?.5:2)*Math.min(k,1.5);cx.moveTo(x+z,y);cx.arc(x,y,z,0,6.284)}
-    cx.fill()}
-};
-let last=0;const loop=t=>{if(seen&&!still.matches){if(t-last>30){last=t;draw(t)}requestAnimationFrame(loop)}};
-const start=()=>{build();draw(3100)};
-const ro=new ResizeObserver(start);ro.observe(cv);
-const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!seen){seen=true;requestAnimationFrame(loop)}seen=v});io.observe(cv);
-const hero=cv.parentNode;
-hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;if(still.matches)draw(3100)});
-hero.addEventListener('pointerleave',()=>{mx=my=-999});
-start();requestAnimationFrame(loop);
-}
-</script>
 </body>
 </html>
