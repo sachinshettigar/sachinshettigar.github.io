@@ -3,92 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sachin Shettigar, web and mobile developer</title>
-<meta name="description" content="Sachin Shettigar is a web and mobile developer working with React, React Native, Rust and Wear OS.">
-<meta property="og:title" content="Sachin Shettigar, web and mobile developer">
-<meta property="og:description" content="Sachin Shettigar is a web and mobile developer working with React, React Native, Rust and Wear OS.">
-<meta property="og:image" content="https://sachinshettigar.github.io/img/desk.webp">
-<link rel="icon" href="img/faces/layers.webp">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<title>Sachin Shettigar</title>
+<meta name="description" content="Sachin Shettigar, web and mobile developer.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--soft:light-dark(#666,#9a9a9a);--line:light-dark(#ccc,#444)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:clamp(56px,14vh,144px) 24px 96px}
+h1,h2,h3{font-size:inherit;font-weight:500}
+section{margin-top:64px}
+h2{color:var(--soft);font-weight:400;margin-bottom:12px}
+ul{list-style:none;padding:0}
+li+li{margin-top:20px}
+p{color:var(--soft)}
+h1+p,.ink{color:var(--ink)}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid;outline-offset:4px}
+</style>
 </head>
 <body>
-<nav class="site" aria-label="Main"><a href="index.html">Sachin Shettigar</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#playground">Playground</a><a href="index.html#contact">Contact</a></nav>
-<style>
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;min-height:min(640px,80vh)}
-.intro>div{padding:40px clamp(24px,4vw,64px) 56px max(5vw,18px)}
-.intro p{font-size:clamp(18px,1.7vw,21px);max-width:36ch}
-.intro>a{align-self:stretch;display:block;border-radius:28px 0 0 28px;overflow:hidden;background:#bf3222}
-.intro>a img{width:100%;height:100%;object-fit:cover;object-position:22% 100%}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.go .cta{margin:0;background:#bf3222;color:#fff}.go .cta+.cta{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}.intro>div{padding:24px 18px 36px}.intro>a{border-radius:0;height:min(84vw,460px)}}
-</style>
 <main>
-<section class="intro">
-  <div><h1>Web and mobile developer</h1><p>I'm Sachin. I build with React and React Native, and lately with Rust and Wear OS too.</p><div class="go"><a class="cta" href="#projects">See my projects</a><a class="cta" href="https://github.com/sachinshettigar">GitHub</a></div></div>
-  <a href="desk.html" aria-label="Open the interactive desk"><img src="img/desk.webp" width="1480" height="1040" alt="Illustration of a red room with a desk lamp, a wristwatch on a stand and a monitor"></a>
+<h1>Sachin Shettigar</h1>
+<p>Web and mobile developer.</p>
+
+<section>
+<h2>Projects</h2>
+<ul>
+<li><h3><a href="emulator-studio.html">Emulator Studio</a></h3><p>A desktop app for running Android emulators without Android Studio.</p></li>
+<li><h3><a href="watches.html">Watch faces</a></h3><p>42 original faces for Wear OS.</p></li>
+<li><h3><a href="puzzle.html">Picture puzzle</a></h3><p>A small drag and drop game.</p></li>
+</ul>
 </section>
 
-<style>
-.about .two{align-items:start}.about p:first-child{margin-top:0}.about p{font-size:clamp(18px,1.8vw,21px)}
-.skills{background:var(--tint)}
-.skills dl{margin:32px 0 0}
-.skills dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px 28px;padding:20px 0;border-top:1px solid var(--line)}
-.skills dt{font:600 23px/1.25 var(--head)}.skills dd{margin:0;font-size:18px}
-@media(max-width:640px){.skills dl div{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band about" id="about"><div class="in two">
-  <h2>About me</h2>
-  <div><p>I like the whole path of a product, from the first screen to the installer. Most of my work is on the web and on phones.</p><p>In my own time I build tools I want to use. This year that meant a desktop app that runs Android emulators without the full IDE, and a set of 42 watch faces.</p></div>
-</div></section>
-<section class="band skills" id="skills"><div class="in">
-  <h2>What I work with</h2>
-  <dl><div><dt>Web</dt><dd>React, TypeScript, Tailwind CSS, Vite, TanStack Query</dd></div><div><dt>Mobile and wearable</dt><dd>React Native, Android SDK tooling, Wear OS 6, Watch Face Push API</dd></div><div><dt>Desktop</dt><dd>Tauri 2, Rust, SQLite</dd></div><div><dt>Testing and delivery</dt><dd>Vitest, Testing Library, WebdriverIO, GitHub Actions</dd></div></dl>
-</div></section>
+<section>
+<h2>Skills</h2>
+<p class="ink">React, React Native, TypeScript, Rust, Tauri, Wear OS</p>
+</section>
 
-<style>
-.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(36px,5vw,64px)}
-.proj:nth-of-type(even)>:first-child{order:2}.proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.pic{display:block;border-radius:18px;overflow:hidden;padding:clamp(16px,3vw,36px)}
-.p1{background:var(--teal)}.p1 img{border-radius:8px}
-.p2{background:var(--wine)}.p2 span{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
-.p3{background:#ffdfb0}.p3 img{width:min(100%,300px);margin:auto;border-radius:6px;box-shadow:0 0 0 10px #7a1f22}
-.tech{color:var(--soft);font-weight:600;font-size:16px}
-.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:12px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--red)}
-@media(max-width:800px){.proj,.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even)>:first-child{order:0}}
-</style>
-<section class="band" id="projects"><div class="in">
-  <h2>Projects</h2>
-  <article class="proj"><a class="pic p1" href="emulator-studio.html" aria-label="Emulator Studio"><img src="img/emulator-studio.webp" width="1332" height="686" alt="Emulator Studio beside a running emulator"></a><div><h3>Emulator Studio</h3><p>A desktop app to create, launch and share Android emulators on macOS, Windows and Linux, without Android Studio.</p><p class="tech">Rust, Tauri 2, React, TypeScript</p><div class="links"><a href="emulator-studio.html">See the project</a><a href="https://github.com/sachinshettigar/emumanager">Code</a></div></div></article>
-  <article class="proj"><a class="pic p2" href="watches.html" aria-label="Watch faces"><span><img src="img/faces/synth.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/ocean.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/skeleton.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/crater.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/roman.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/mountain.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/fighter.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/cubes.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/calemer.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/warp.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/racing.webp" width="256" height="256" loading="lazy" alt=""><img src="img/faces/pagoda.webp" width="256" height="256" loading="lazy" alt=""></span></a><div><h3>Watch faces</h3><p>42 original faces for Wear OS 6, from quiet dress dials to layered 3D scenes, served to my own Face Store app.</p><p class="tech">Wear OS 6, Watch Face Push API</p><div class="links"><a href="watches.html">Browse all 42</a><a href="https://github.com/sachinshettigar/watch-faces">Code</a></div></div></article>
-  <article class="proj"><a class="pic p3" href="puzzle.html" aria-label="Picture puzzle"><img src="img/taj.svg" width="360" height="360" loading="lazy" alt="Illustration of the Taj Mahal at dusk"></a><div><h3>Picture puzzle</h3><p>A drag and drop puzzle I first wrote in 2017 with an early version of Angular. I rebuilt it for this site, so you can play it here.</p><p class="tech">Angular then, plain JavaScript now</p><div class="links"><a href="puzzle.html">Play it</a><a href="https://github.com/sachinshettigar/Angular2-ImagePuzzle">Original code</a></div></div></article>
-</div></section>
+<section>
+<h2>For fun</h2>
+<p class="ink"><a href="desk.html">The desk</a>, <a href="years.html">A hundred years</a></p>
+</section>
 
-<style>
-.time{background:var(--tint)}
-.time ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--red)}
-.time li{padding:20px 24px 0 0;position:relative}.time li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--red)}
-.time b{font:600 30px/1.1 var(--head);display:block}
-@media(max-width:800px){.time ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--red);margin-left:8px}.time li{padding:0 0 28px 26px}.time li::before{top:7px;left:-10px}}
-.play .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
-.play a{display:block;text-decoration:none;border-radius:18px;overflow:hidden;color:var(--cream)}
-.play a:first-child{background:#7a1f22}.play a:last-child{background:var(--teal)}
-.play img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 100%}
-.play a>div{padding:20px 24px 26px}.play p{margin-top:6px}.play a:hover h3{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:640px){.play .grid{grid-template-columns:minmax(0,1fr)}}
-.say{background:#bf3222;color:#fff}.say .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.say .cta{margin:0}.say :focus-visible{outline-color:#fff}
-</style>
-<section class="band time" id="timeline"><div class="in">
-  <h2>Along the way</h2>
-  <ol><li><b>2017</b>Wrote a picture puzzle with Angular and put it on GitHub.</li><li><b>2020</b>Working with React and React Native.</li><li><b>2024</b>Put up the first version of this site.</li><li><b>2026</b>Built Emulator Studio and the watch faces.</li></ol>
-</div></section>
-<section class="band play" id="playground"><div class="in">
-  <h2>Playground</h2><p>Two small things made just for fun.</p>
-  <div class="grid"><a href="desk.html"><img src="img/desk-wide.webp" width="1600" height="693" loading="lazy" alt=""><div><h3>The desk</h3><p>An illustrated desk where the lamp, watch and monitor all work.</p></div></a><a href="years.html"><img src="img/years.webp" width="1280" height="720" loading="lazy" alt=""><div><h3>A hundred years</h3><p>A life drawn as a night sky, one star for each year.</p></div></a></div>
-</div></section>
-<section class="band say" id="contact"><div class="in"><div><h2>Get in touch</h2><p>The best place to find me is GitHub, where the code for all of this lives.</p></div><a class="cta" href="https://github.com/sachinshettigar">github.com/sachinshettigar</a></div></section>
+<section>
+<h2>Contact</h2>
+<p class="ink"><a href="https://github.com/sachinshettigar">GitHub</a></p>
+</section>
 </main>
-<footer class="foot"><div class="in"><a href="index.html">Sachin Shettigar</a><a href="emulator-studio.html">Emulator Studio</a><a href="watches.html">Watch faces</a><a href="puzzle.html">Puzzle</a><a href="desk.html">The desk</a><a href="years.html">A hundred years</a><a href="https://github.com/sachinshettigar">GitHub</a></div></footer>
 </body>
 </html>
