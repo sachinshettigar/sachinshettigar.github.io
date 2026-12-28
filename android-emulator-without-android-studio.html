@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android emulators without Android Studio · Sachin Shettigar</title>
+<meta name="description" content="How to run an Android emulator using only the command line tools.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plain.css">
+</head>
+<body>
+<main>
+<a class="back" href="blog.html">Blog</a>
+<article>
+<h1>Android emulators without Android Studio</h1>
+<time datetime="2026-12">December 2026</time>
+<p>You don't need the full IDE to run an emulator. You need four pieces of the Android SDK, and Java to run the setup tools.</p>
+<ul><li>Command-line tools, which download everything else</li><li>Platform tools, which include <code>adb</code></li><li>The emulator itself</li><li>A system image, which is the Android version you want to run</li></ul>
+<h2>Install the pieces</h2>
+<p>Download the <a href="https://developer.android.com/studio#command-line-tools-only">command-line tools</a>, then use them to get the rest. On an Apple silicon Mac, replace <code>x86_64</code> with <code>arm64-v8a</code>.</p>
+<pre>sdkmanager --licenses
+sdkmanager "platform-tools" "emulator" \
+  "system-images;android-36;google_apis;x86_64"</pre>
+<h2>Create and start one</h2>
+<pre>avdmanager create avd -n pixel -d pixel_7 \
+  -k "system-images;android-36;google_apis;x86_64"
+emulator -avd pixel</pre>
+<h2>If it is slow</h2>
+<p>The emulator needs hardware acceleration: KVM on Linux, Windows Hypervisor Platform on Windows, and Hypervisor.framework on macOS. This command tells you whether it is working.</p>
+<pre>emulator -accel-check</pre>
+<h2>Or skip the commands</h2>
+<p><a href="emulator-studio.html">Emulator Studio</a> does all of this from a small desktop app.</p>
+</article>
+</main>
+</body>
+</html>
